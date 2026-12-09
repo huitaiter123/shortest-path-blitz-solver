@@ -109,13 +109,14 @@ def main():
             adj_local = adj
             dist_local = dist
             stamp_local = stamp
+            targets_get = targets.get
 
             while heap:
                 d, u = heappop_local(heap)
                 if stamp_local[u] != run_id or dist_local[u] != d:
                     continue
                 # u is settled now; if it was asked for, answer it.
-                lst = targets.get(u)
+                lst = targets_get(u)
                 if lst is not None:
                     for i in lst:
                         ans[i] = d
